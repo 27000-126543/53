@@ -21,11 +21,11 @@ import type {
 } from "@shared/types";
 
 export const mockUsers: User[] = [
-  { id: "u1", username: "visitor01", name: "张小游", role: "visitor", phone: "13800138001" },
-  { id: "u2", username: "operator01", name: "李调度", role: "operator", phone: "13800138002" },
-  { id: "u3", username: "maint01", name: "王工", role: "maintenance", phone: "13800138003" },
-  { id: "u4", username: "finance01", name: "赵会计", role: "finance", phone: "13800138004" },
-  { id: "u5", username: "admin01", name: "陈总", role: "admin", phone: "13800138005" },
+  { id: "u1", username: "visitor01", name: "张小游", role: "visitor", phone: "13800138001", password: "123456" },
+  { id: "u2", username: "operator01", name: "李调度", role: "operator", phone: "13800138002", password: "123456" },
+  { id: "u3", username: "maint01", name: "王工", role: "maintenance", phone: "13800138003", password: "123456" },
+  { id: "u4", username: "finance01", name: "赵会计", role: "finance", phone: "13800138004", password: "123456" },
+  { id: "u5", username: "admin01", name: "陈总", role: "admin", phone: "13800138005", password: "123456" },
 ];
 
 export const mockAttractions: Attraction[] = [

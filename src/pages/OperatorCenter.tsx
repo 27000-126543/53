@@ -71,12 +71,19 @@ export default function OperatorCenter() {
   }, []);
 
   useEffect(() => {
-    zones.forEach((z) => {
-      if ((z.level === "danger" || z.level === "warning") && !alertedZones.has(z.zoneId)) {
-        setAlertZone(z);
+    const sortedAlerts = [...zones]
+      .filter((z) => z.level === "danger" || z.level === "warning")
+      .sort((a, b) => {
+        const rank = { danger: 0, warning: 1 } as const;
+        if (rank[a.level] !== rank[b.level]) return rank[a.level] - rank[b.level];
+        return b.density - a.density;
+      });
+
+    sortedAlerts.forEach((z) => {
+      if (!alertedZones.has(z.zoneId)) {
         setAlertedZones((prev) => new Set(prev).add(z.zoneId));
         const notif: Notification = {
-          id: `sys-${z.zoneId}-${Date.now()}`,
+          id: `sys-${z.zoneId}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
           type: "alert",
           title: `【${z.level === "danger" ? "紧急" : "预警"}】${z.name}客流密度${z.density}%`,
           content: `${z.name}客流密度已超过安全阈值${z.threshold}%，当前人数${z.visitorCount}人，请立即采取限流措施！`,
@@ -88,6 +95,15 @@ export default function OperatorCenter() {
         addNotification(notif);
       }
     });
+
+    if (sortedAlerts.length > 0 && !alertZone) {
+      const topAlert = sortedAlerts[0];
+      const needPop = !alertedZones.has(`pop-${topAlert.zoneId}`);
+      if (needPop) {
+        setAlertZone(topAlert);
+        setAlertedZones((prev) => new Set(prev).add(`pop-${topAlert.zoneId}`));
+      }
+    }
   }, [zones]);
 
   const load = async () => {
